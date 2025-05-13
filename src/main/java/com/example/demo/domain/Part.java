@@ -1,6 +1,7 @@
 package com.example.demo.domain;
 
 import com.example.demo.validators.ValidDeletePart;
+import com.example.demo.validators.ValidMinMax;
 
 import javax.persistence.*;
 import javax.validation.constraints.Min;
@@ -19,6 +20,7 @@ import java.util.Set;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name="part_type",discriminatorType = DiscriminatorType.INTEGER)
 @Table(name="Parts")
+@ValidMinMax
 public abstract class Part implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -28,11 +30,15 @@ public abstract class Part implements Serializable {
     double price;
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
+    @Min(value = 0, message = "Min Inventory value must be positive")
+    int min_inv;
+    @Min(value = 0, message = "Max Inventory value must be positive")
+    int max_inv;
 
     @ManyToMany
-    @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
-            inverseJoinColumns=@JoinColumn(name="product_id"))
-    Set<Product> products= new HashSet<>();
+    @JoinTable(name = "product_part", joinColumns = @JoinColumn(name = "part_id"),
+            inverseJoinColumns = @JoinColumn(name = "product_id"))
+    Set<Product> products = new HashSet<>();
 
     public Part() {
     }
@@ -48,6 +54,27 @@ public abstract class Part implements Serializable {
         this.name = name;
         this.price = price;
         this.inv = inv;
+    }
+
+    public Part(String name, double price, int inv, int max_inv, int min_inv) {
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.max_inv = max_inv;
+        this.min_inv = min_inv;
+    }
+
+    public Part(long id, String name, double price, int inv, int max_inv, int min_inv) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.max_inv = max_inv;
+        this.min_inv = min_inv;
+    }
+
+    public void multiPart() {
+        this.setName(this.getName() + " (multi)");
     }
 
     public long getId() {
@@ -82,6 +109,22 @@ public abstract class Part implements Serializable {
         this.inv = inv;
     }
 
+    public int getMax_inv() {
+        return max_inv;
+    }
+
+    public void setMax_inv(int max_inv) {
+        this.max_inv = max_inv;
+    }
+
+    public int getMin_inv() {
+        return min_inv;
+    }
+
+    public void setMin_inv(int min_inv) {
+        this.min_inv = min_inv;
+    }
+
     public Set<Product> getProducts() {
         return products;
     }
@@ -90,9 +133,10 @@ public abstract class Part implements Serializable {
         this.products = products;
     }
 
-    public String toString(){
+    public String toString() {
         return this.name;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

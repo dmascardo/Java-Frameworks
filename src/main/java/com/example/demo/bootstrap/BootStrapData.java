@@ -87,7 +87,8 @@ public class BootStrapData implements CommandLineRunner {
             radiator.setName("Radiator");
             radiator.setPrice(700.00);
             radiator.setInv(30);
-
+            radiator.setMax_inv(50);
+            radiator.setMin_inv(1);
 
 
             InhousePart transmission = new InhousePart();
@@ -95,14 +96,16 @@ public class BootStrapData implements CommandLineRunner {
             transmission.setName("Transmission");
             transmission.setPrice(5454.00);
             transmission.setInv(30);
-
+            transmission.setMax_inv(50);
+            transmission.setMin_inv(1);
 
             InhousePart alternator = new InhousePart();
             alternator.setId(3);
             alternator.setName("Alternator");
             alternator.setPrice(879.00);
             alternator.setInv(30);
-
+            alternator.setMax_inv(50);
+            alternator.setMin_inv(1);
 
 
             InhousePart tread = new InhousePart();
@@ -110,6 +113,8 @@ public class BootStrapData implements CommandLineRunner {
             tread.setName("Tread");
             tread.setPrice(300.00);
             tread.setInv(30);
+            tread.setMax_inv(50);
+            tread.setMin_inv(1);
 
 
 
@@ -118,7 +123,8 @@ public class BootStrapData implements CommandLineRunner {
             steering.setName("Steering");
             steering.setPrice(599.95);
             steering.setInv(30);
-
+            steering.setMax_inv(50);
+            steering.setMin_inv(1);
 
             inhousePartRepository.save(radiator);
             inhousePartRepository.save(transmission);

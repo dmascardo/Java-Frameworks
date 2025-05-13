@@ -33,9 +33,17 @@ created unsuccessful buy now html and confirmation buy now html
 G.  Modify the parts to track maximum and minimum inventory by doing the following:
 •  Add additional fields to the part entity for maximum and minimum inventory.
 •  Modify the sample inventory to include the maximum and minimum fields.
-•  Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
+•  Add to the In housePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
 •  Rename the file the persistent storage is saved to.
 •  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
+Line 47-48 added a min_inv and max_inv in main screen html 
+Line 39-40 added Min and Max Inventory column name in main screen html
+I added additional fields max_inv and min_inv in part domain, added getters and setters
+I modified the sample inventory parts .setMax_inv(50) and .setMin_inv(1) in bootstrap data
+rename application properties to MascardoDatabasev_#
+added In housePartForm and OutsourcedPartForm of Min Inventory and Max Inventory
+created MinMaxValidator and ValidMinMax in validators
+Added @ValidMinMax line 23 in Part Domain
 
 
 H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
