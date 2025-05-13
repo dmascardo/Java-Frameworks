@@ -173,4 +173,27 @@ public class AddProductController {
         theModel.addAttribute("availparts",availParts);
         return "productForm";
     }
-}
+    @GetMapping("/buyProduct")
+    public String buyProduct(@RequestParam("productID") int theId, Model theModel)
+    {
+        //This means it initializes the ProductService through spring context
+        ProductService repo = context.getBean(ProductServiceImpl.class);
+        //creating product
+        Product product3 = repo.findById(theId);
+
+        int inv = product3.getInv();
+        //checks to see if inv value is 0
+        if (inv > 0) {
+            product3.setInv(inv - 1);
+            repo.save(product3);
+            return "confirmationbuynow";
+        } else {
+            return "unsuccessfulbuynow";
+        }
+
+
+    }
+
+} // end of class
+
+

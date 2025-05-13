@@ -25,8 +25,10 @@ Note: Make sure the sample inventory is added only when both the part and produc
 F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
 •  The “Buy Now” button must be next to the buttons that update and delete products.
 • The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
-•  Display a message that indicates the success or failure of a purchase.
-
+•  Display a message that indicates the success or failure of a purchase. 
+Line 87 added a buy now link in main screen html
+In AddProduct Controller line 176 created GetMapping for buy now also code decrement product
+created unsuccessful buy now html and confirmation buy now html
 
 G.  Modify the parts to track maximum and minimum inventory by doing the following:
 •  Add additional fields to the part entity for maximum and minimum inventory.
