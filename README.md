@@ -45,12 +45,11 @@ added In housePartForm and OutsourcedPartForm of Min Inventory and Max Inventory
 created MinMaxValidator and ValidMinMax in validators
 Added @ValidMinMax line 23 in Part Domain
 
-
 H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
 •  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
 •  Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
 •  Display error messages when adding and updating parts if the inventory is greater than the maximum.
-
+Line 45 I added -p.getMin_inv() to the equation in EnufParts Validator 
 
 I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
 

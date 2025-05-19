@@ -12,33 +12,48 @@ import javax.validation.ConstraintValidatorContext;
 
 /**
  *
- *
- *
- *
  */
 public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, Product> {
     @Autowired
     private ApplicationContext context;
-    public static  ApplicationContext myContext;
+    public static ApplicationContext myContext;
+
     @Override
     public void initialize(ValidEnufParts constraintAnnotation) {
         ConstraintValidator.super.initialize(constraintAnnotation);
     }
 
-    @Override
-    public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-        if(context==null) return true;
-        if(context!=null)myContext=context;
-        ProductService repo = myContext.getBean(ProductServiceImpl.class);
-        if (product.getId() != 0) {
-            Product myProduct = repo.findById((int) product.getId());
-            for (Part p : myProduct.getParts()) {
-                if (p.getInv()<(product.getInv()-myProduct.getInv()))return false;
-            }
-            return true;
-        }
-        else{
+//    @Override
+//    public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
+//        if (context == null) return true;
+//        if (context != null) myContext = context;
+//        ProductService repo = myContext.getBean(ProductServiceImpl.class);
+
+//        return false;
+//    }
+//}
+        //validates whether there are enough parts in the db to add the product
+        @Override
+        public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
+            if(context==null) return true;
+            if(context!=null)myContext=context;
+            ProductService repo = myContext.getBean(ProductServiceImpl.class);
+
+            if (product.getId() != 0) {
+                Product myProduct = repo.findById((int) product.getId());
+                for (Part p : myProduct.getParts()) {
+                    if ((p.getInv()-p.getMin_inv())<(product.getInv()-myProduct.getInv()))
+                        return false;
+//                    constraintValidatorContext.disableDefaultConstraintViolation();
+//                    constraintValidatorContext.buildConstraintViolationWithTemplate("Insufficient inventory for part:" + p.getName()).addConstraintViolation();
+//                    return false;
+                }
                 return true;
             }
+            else{
+                return true;
+            }
+        }
     }
-}
+
+
