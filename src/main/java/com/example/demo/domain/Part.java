@@ -151,4 +151,17 @@ public abstract class Part implements Serializable {
     public int hashCode() {
         return (int) (id ^ (id >>> 32));
     }
+
+
+
+//    public boolean isValidInvAmount() {
+//        return inv >= min_inv && inv <= max_inv;
+//    }
+//
+//    public String toString() {
+//        return this.name;
+//    }
+
+
+
 }

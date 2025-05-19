@@ -52,7 +52,7 @@ H.  Add validation for between or at the maximum and minimum fields. The validat
 Line 45 I added -p.getMin_inv() to the equation in EnufParts Validator 
 
 I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
-
+In PartTest lines 159-175 I added the maximum and minimum fields in the test package
 
 J.  Remove the class files for any unused validators in order to clean your code.
 
